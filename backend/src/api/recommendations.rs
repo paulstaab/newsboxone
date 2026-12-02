@@ -534,8 +534,9 @@ fn latest_feed_entry_timestamp(feed: &Feed) -> Option<i64> {
         .filter_map(|entry| {
             entry
                 .published
-                .or(entry.updated)
-                .map(|date| date.timestamp())
+                .as_ref()
+                .or(entry.updated.as_ref())
+                .map(|date| date.timestamp().as_second())
         })
         .max()
 }
