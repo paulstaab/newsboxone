@@ -93,8 +93,12 @@ export function SWRProvider({ children, config }: SWRProviderProps) {
   const { session } = useAuth();
   const token = session?.token;
   const cache = useMemo(() => {
-    void token;
-    return new Map();
+    const nextCache = new Map();
+    Object.defineProperty(nextCache, 'sessionToken', {
+      value: token,
+      enumerable: false,
+    });
+    return nextCache;
   }, [token]);
   // Merge default config with any overrides
 
