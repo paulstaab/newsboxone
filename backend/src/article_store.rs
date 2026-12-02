@@ -82,8 +82,16 @@ pub fn article_record_from_feed_entry(feed_id: i64, entry: &Entry) -> Option<Art
     let url = entry.links.first().map(|link| link.href.clone());
     let author = entry.authors.first().and_then(|author| author.name.clone());
     let now_ts = unix_now();
-    let updated = entry.updated.map(|dt| dt.timestamp()).unwrap_or(now_ts);
-    let published = entry.published.map(|dt| dt.timestamp()).unwrap_or(updated);
+    let updated = entry
+        .updated
+        .as_ref()
+        .map(|dt| dt.timestamp().as_second())
+        .unwrap_or(now_ts);
+    let published = entry
+        .published
+        .as_ref()
+        .map(|dt| dt.timestamp().as_second())
+        .unwrap_or(updated);
 
     Some(ArticleRecord {
         title,
