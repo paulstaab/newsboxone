@@ -81,7 +81,7 @@
     "oxlint-tsgolint": "^7.0.2009",
     "postcss": "^8.5.14",
     "tailwindcss": "^4.1.18",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.0"
   },
   "overrides": {
